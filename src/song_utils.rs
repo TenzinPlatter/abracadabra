@@ -1,4 +1,4 @@
-use std::{error::Error, fs::File, io::BufReader};
+use std::{error::Error, fs::File};
 
 use symphonia::core::{
     codecs::{CODEC_TYPE_NULL, DecoderOptions},

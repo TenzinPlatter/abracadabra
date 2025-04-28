@@ -10,6 +10,7 @@ use std::{
 pub struct MicInfo {
     pub device: Device,
     pub config: StreamConfig,
+    pub per_channel_sample_rate: u64,
 }
 
 impl MicInfo {
@@ -82,6 +83,7 @@ pub fn connect_to_mic(use_default_mic: bool) -> MicInfo {
 
     MicInfo {
         device: mic,
+        per_channel_sample_rate: config.sample_rate.0 as u64 / config.channels as u64,
         config,
     }
 }
@@ -124,7 +126,7 @@ fn choose_mic(host: &Host) -> Device {
     mic
 }
 
-pub fn use_default_mic() -> bool {
+pub fn should_use_default_mic() -> bool {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         return true;
